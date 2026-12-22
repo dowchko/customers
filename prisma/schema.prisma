@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+
+model AuthUser {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.NVarChar(100)
+  password     String
+  role         String    @db.NVarChar(10)  
+  isDeleted    Boolean   @default(false) @map("is_deleted")
+  timeCreated  DateTime  @default(now()) @map("time_created")
+
+  // Relation
+
+  customers    customers[]
+
+  @@map("authuser")
+}
+
+model customers {
+  id         Int       @id @default(autoincrement())
+  authUserId Int       @map("auth_user_id")
+  createdAt  DateTime  @map("created_at")
+  X1         String?   @map("1x")
+  CDMA       String?   @map("cdma")
+  EVDO       String?   @map("evdo")
+  LTE        String?   @map("lte")
+  WCDMA      String?   @map("wcdma")
+  timeCreated DateTime @default(now()) @map("time_created")
+
+  authUser   AuthUser @relation(fields: [authUserId], references: [id], onDelete: Cascade)
+
+  @@map("customers")
+}
