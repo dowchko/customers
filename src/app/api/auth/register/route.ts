@@ -23,6 +23,7 @@ export async function POST(req: NextRequest) {
       data: {
         username,
         password: hashedPassword,
+        role: "USER",
         // permission,
       },
     });
